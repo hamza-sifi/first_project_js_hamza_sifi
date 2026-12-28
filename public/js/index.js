@@ -124,5 +124,17 @@ function signUp () {
         break;
     }
 
-   
+    while (true) {
+        let passwordConfirmed = ask("Confirm your password");
+        if (passwordConfirmed === null) return;
+
+        if (passwordConfirmed !== password) {
+            alert("Passwords do not match");
+            continue;
+        }
+
+        users.push({ name: name, email: email, age: Number(age), password: password });
+        alert("Account created");
+        break;
+    }
 }
