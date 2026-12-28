@@ -11,7 +11,7 @@ while (true) {
         "1 - Sign up\n" +
         "2 - Login\n" +
         "3 - Change password\n" +
-        
+
         "Enter your choice:"
     );
 
@@ -162,5 +162,50 @@ function login () {
         }
 
         alert("Wrong password");
+    }
+}
+function changePassword () {
+    let user;
+    let newPassword;
+    while (true) {
+        let email = ask("Enter your email");
+        if (email === null) return;
+
+        user = users.find(u => u.email === email.toLowerCase());
+
+        if (user) break;
+
+        alert("This email does not exist");
+    }
+
+    
+    while (true) {
+        newPassword = ask("Enter your new password");
+        if (newPassword === null) return;
+
+        if (newPassword.includes(" ")) {
+            alert("No spaces allowed");
+        } else if (!/[@#\-+*\/]/.test(newPassword)) {
+            alert("Add at least one of: @ # - + * /");
+        } else if (newPassword.length < 7) {
+            alert("Password must have at least 7 characters");
+        } else {
+            break;
+        }
+    }
+
+ 
+    while (true) {
+        let confirmed = ask("Confirm your new password");
+        if (confirmed === null) return;
+
+        if (confirmed === newPassword) {
+            user.password = newPassword;
+            saveUsers();
+            alert("Password changed");
+            break;
+        }
+
+        alert("Passwords do not match");
     }
 }
