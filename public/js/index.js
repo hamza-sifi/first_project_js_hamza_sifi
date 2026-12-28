@@ -54,6 +54,33 @@ function signUp () {
     break;                               
 }
 
- 
+  while (true) {
+    let email = ask("Enter your email");
+    if (email === null) return;
+
+    if (email !== email.trim()) {
+      alert("No spaces at the start or end");
+      continue;
+    }
+
+    email = email.toLowerCase();
+
+    if (email.includes(" ")) {
+      alert("No spaces in the middle");
+      continue;
+    } else if (email.length < 10) {
+      alert("Email must have at least 10 characters");
+      continue;
+    } else if (email.split("@").length !== 2) {
+      alert("Email must have exactly one @");
+      continue;
+    } else if (users.some(user => user.email === email)) {
+      alert("This email already exists");
+      continue;
+    }
+
+    users.push({ name: name, email: email });
+    break;
+}
 
 }
