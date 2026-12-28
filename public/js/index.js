@@ -31,56 +31,77 @@ while (true) {
     }
 }
 function signUp () {
-    let name;                              
+    let name;
+    let email;
+    let age;
+   
 
     while (true) {
-    name = ask("Enter your full name");     
-    if (name === null) continue;
+        name = ask("Enter your full name");
+        if (name === null) continue;
 
-    if (name !== name.trim()) {
-      alert("No spaces at the start or end")
-      continue;
-    } else if (/[^a-zA-Z ]/.test(name)) {
-      alert("Letters only")
-      continue;
-    } else if (name.replaceAll(" ", "").length < 5) {
-      alert("Name must have at least 5 letters")
-      continue;
-    } else if (!/^[A-Z][a-z]*( [A-Z][a-z]*)*$/.test(name)) {
-     alert("Write it like this: Hamza Sifi");
-     continue;
+        if (name !== name.trim()) {
+            alert("No spaces at the start or end");
+            continue;
+        } else if (/[^a-zA-Z ]/.test(name)) {
+            alert("Letters only");
+            continue;
+        } else if (name.replaceAll(" ", "").length < 5) {
+            alert("Name must have at least 5 letters");
+            continue;
+        } else if (!/^[A-Z][a-z]*( [A-Z][a-z]*)*$/.test(name)) {
+            alert("Write it like this: Hamza Sifi");
+            continue;
+        }
+
+        break;
     }
 
-    break;                               
-}
+    while (true) {
+        email = ask("Enter your email");
+        if (email === null) return;
 
-  while (true) {
-    let email = ask("Enter your email");
-    if (email === null) return;
+        if (email !== email.trim()) {
+            alert("No spaces at the start or end");
+            continue;
+        }
 
-    if (email !== email.trim()) {
-      alert("No spaces at the start or end");
-      continue;
+        email = email.toLowerCase();
+
+        if (email.includes(" ")) {
+            alert("No spaces in the middle");
+            continue;
+        } else if (email.length < 10) {
+            alert("Email must have at least 10 characters");
+            continue;
+        } else if (email.split("@").length !== 2) {
+            alert("Email must have exactly one @");
+            continue;
+        } else if (users.some(user => user.email === email)) {
+            alert("This email already exists");
+            continue;
+        }
+
+        break;
     }
 
-    email = email.toLowerCase();
+    while (true) {
+        age = ask("Enter your age");
+        if (age === null) return;
 
-    if (email.includes(" ")) {
-      alert("No spaces in the middle");
-      continue;
-    } else if (email.length < 10) {
-      alert("Email must have at least 10 characters");
-      continue;
-    } else if (email.split("@").length !== 2) {
-      alert("Email must have exactly one @");
-      continue;
-    } else if (users.some(user => user.email === email)) {
-      alert("This email already exists");
-      continue;
+        if (age.includes(" ")) {
+            alert("No spaces allowed");
+            continue;
+        } else if (age.length === 0 || age.length >= 3) {
+            alert("Age must be 1 or 2 digits");
+            continue;
+        } else if (/[^0-9]/.test(age)) {
+            alert("Digits only");
+            continue;
+        }
+
+        break;
     }
 
-    users.push({ name: name, email: email });
-    break;
-}
-
+   
 }
