@@ -11,6 +11,7 @@ while (true) {
         "1 - Sign up\n" +
         "2 - Login\n" +
         "3 - Change password\n" +
+        
         "Enter your choice:"
     );
 
@@ -18,7 +19,7 @@ while (true) {
         signUp();
 
     } else if (choice === "2") {
-        console.log("Login");
+       login ()
 
     } else if (choice === "3") {
         console.log("Change password");
@@ -136,5 +137,30 @@ function signUp () {
         users.push({ name: name, email: email, age: Number(age), password: password });
         alert("Account created");
         break;
+    }
+}
+function login () {
+    let user;
+    while (true) {
+        let email = ask("Enter your email");
+        if (email === null) return;
+
+        user = users.find(u => u.email === email.toLowerCase());
+
+        if (user) break;
+
+        alert("This email does not exist");
+    }
+
+    while (true) {
+        let password = ask("Enter your password");
+        if (password === null) return;
+
+        if (password === user.password) {
+            alert("Welcome " + user.name);
+            break;
+        }
+
+        alert("Wrong password");
     }
 }
