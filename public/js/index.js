@@ -30,3 +30,30 @@ while (true) {
         console.log("Invalid choice");
     }
 }
+function signUp () {
+    let name;                              
+
+    while (true) {
+    name = ask("Enter your full name");     
+    if (name === null) continue;
+
+    if (name !== name.trim()) {
+      alert("No spaces at the start or end")
+      continue;
+    } else if (/[^a-zA-Z ]/.test(name)) {
+      alert("Letters only")
+      continue;
+    } else if (name.replaceAll(" ", "").length < 5) {
+      alert("Name must have at least 5 letters")
+      continue;
+    } else if (!/^[A-Z][a-z]*( [A-Z][a-z]*)*$/.test(name)) {
+     alert("Write it like this: Hamza Sifi");
+     continue;
+    }
+
+    break;                               
+}
+
+ 
+
+}
