@@ -34,7 +34,7 @@ function signUp () {
     let name;
     let email;
     let age;
-   
+    let password;
 
     while (true) {
         name = ask("Enter your full name");
@@ -97,6 +97,27 @@ function signUp () {
             continue;
         } else if (/[^0-9]/.test(age)) {
             alert("Digits only");
+            continue;
+        }
+
+        break;
+    }
+
+    while (true) {
+        password = ask("Enter your password");
+        if (password === null) return;
+
+        if (password !== password.trim()) {
+            alert("No spaces at the start or end");
+            continue;
+        } else if (password.includes(" ")) {
+            alert("No spaces in the middle");
+            continue;
+        } else if (!/[@#\-+*\/]/.test(password)) {
+            alert("Add at least one of: @ # - + * /");
+            continue;
+        } else if (password.length < 7) {
+            alert("Password must have at least 7 characters");
             continue;
         }
 
